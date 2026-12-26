@@ -1,10 +1,9 @@
-name: CI/CD Assignment
+name: Python CI
 
 on:
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build:
@@ -13,28 +12,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          node-version: 20
+          python-version: '3.12'
 
-      - name: Display student details
-        run: 'echo "Student Name: Abdul Wasay | Student ID: SE241073"'
-
-      - name: Verify app starts
-        run: |
-          node app.js > app.log 2>&1 &
-          app_pid=$!
-          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
-          for attempt in {1..20}; do
-            if curl --fail --silent http://127.0.0.1:3000/; then
-              echo
-              exit 0
-            fi
-            sleep 1
-          done
-          cat app.log
-          exit 1
-
-      - name: Build Docker image
-        run: docker build -t abdulwasay-se241073-devops .
+      - name: Run application
+        run: python app.py
