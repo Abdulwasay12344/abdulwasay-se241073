@@ -1,9 +1,0 @@
-{
-  "name": "abdulwasay-se241073-devops-assignment",
-  "version": "1.0.0",
-  "private": true,
-  "description": "DevOps assignment demo for Abdul Wasay (SE241073)",
-  "scripts": {
-    "start": "node app.js"
-  }
-}
