@@ -19,7 +19,7 @@ jobs:
           node-version: 20
 
       - name: Display student details
-        run: echo "Student Name: Abdul Wasay | Student ID: SE241073"
+        run: 'echo "Student Name: Abdul Wasay | Student ID: SE241073"'
 
       - name: Verify app starts
         run: |
